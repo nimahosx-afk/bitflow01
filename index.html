@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Bit Flow Pro | VIP Packages</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root { 
+            --primary-orange: #ff6b00;
+            --orange-glow: rgba(255, 107, 0, 0.4);
+            --cyan-glow: rgba(0, 255, 255, 0.3);
+            --futuristic-cyan: #00ffff;
+            --bg-dark-core: #050505;
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --text-main: #ffffff;
+            --text-muted: #9ca3af;
+            --success-green: #10b981;
+            --danger-red: #ef4444;
+        }
+        
+        * { box-sizing: border-box; font-family: 'Poppins', sans-serif; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; }
+        
+        body { background-color: var(--bg-dark-core); color: var(--text-main); padding-bottom: 120px; overflow-x: hidden; min-height: 100vh; }
+
+        /* Background Grid */
+        .ambient-universe { 
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; 
+            background: #050505;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 107, 0, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(0, 255, 255, 0.03) 0%, transparent 40%),
+                linear-gradient(rgba(255,255,255,0.01) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.01) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 30px 30px, 30px 30px;
+        }
+        
+        h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: -0.02em; }
+        
+        /* Page System */
+        .page-node { display: none; padding: 20px 16px; max-width: 460px; margin: 0 auto; }
+        .active-page-node { display: block; animation: proFadeIn 0.3s ease forwards; }
+        @keyframes proFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Inputs and Forms */
+        .input-group { position: relative; margin-bottom: 16px; }
+        .input-group i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 15px; z-index: 2; }
+        .pro-input { width: 100%; padding: 14px 16px 14px 46px; border-radius: 10px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--glass-border); color: white; font-size: 14px; transition: all 0.3s ease; }
+        .pro-input:focus { border-color: var(--primary-orange); outline: none; box-shadow: 0 0 10px var(--orange-glow); }
+        select.pro-input option { background: #111; color: white; }
+
+        .btn-pro { 
+            width: 100%; padding: 14px; border-radius: 10px; font-weight: 600; font-size: 13px; 
+            cursor: pointer; border: none; display: flex; justify-content: center; align-items: center; gap: 8px; 
+            color: #000; background: linear-gradient(135deg, var(--primary-orange), #ff9b4d); 
+            font-family: 'Montserrat', sans-serif; text-transform: uppercase; transition: all 0.2s ease;
+        }
+        .btn-pro:active { transform: scale(0.98); }
+        .btn-pro-secondary { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border); color: var(--text-main); }
+
+        /* Dashboard Wallet Card */
+        .wallet-master-card { 
+            background: linear-gradient(145deg, #111, #080808); border-radius: 14px; padding: 18px 20px; 
+            border: 1px solid rgba(255, 107, 0, 0.2); margin-bottom: 20px; position: relative; overflow: hidden; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+        .balance-touch-zone { cursor: pointer; user-select: none; padding: 5px 0; display: inline-block; }
+
+        .active-timer-panel { background: rgba(255, 255, 255, 0.02); border: 1px solid var(--glass-border); border-left: 3px solid var(--primary-orange); border-radius: 8px; padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+        
+        /* Grid for Mini Packages */
+        .catalog-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .package-pro-card { 
+            background: rgba(15, 15, 15, 0.85); border-radius: 10px; padding: 12px 10px; 
+            border: 1px solid var(--glass-border); display: flex; flex-direction: column; align-items: center; text-align: center;
+        }
+        .pkg-icon-wrapper { width: 30px; height: 30px; background: rgba(255, 107, 0, 0.1); border-radius: 6px; display: flex; justify-content: center; align-items: center; margin-bottom: 6px; color: var(--primary-orange); font-size: 14px; border: 1px solid rgba(255, 107, 0, 0.2); }
+        .yield-badge { font-size: 10px; color: #fff; background: rgba(255, 107, 0, 0.15); padding: 2px 6px; border-radius: 4px; display: inline-block; margin-bottom: 6px; font-weight: 600; }
+
+        /* Navigation Bottom Bar */
+        .nav-dock { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); width: calc(100% - 32px); max-width: 420px; background: rgba(10, 10, 10, 0.98); backdrop-filter: blur(15px); border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; padding: 10px 5px; z-index: 999; box-shadow: 0 10px 25px rgba(0,0,0,0.8); }
+        .nav-tab { color: var(--text-muted); text-align: center; font-size: 10px; cursor: pointer; width: 20%; font-weight: 500; transition: color 0.2s; }
+        .nav-tab.active-tab { color: var(--primary-orange); }
+        .nav-tab i { font-size: 18px; display: block; margin-bottom: 4px; }
+
+        /* Toast HUD Notifications */
+        #pro-toast-hud { position: fixed; bottom: 85px; left: 50%; transform: translateX(-50%) translateY(10px); opacity: 0; background: #fff; color: #000; padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 12px; z-index: 9999; transition: all 0.3s; display: flex; align-items: center; gap: 8px; box-shadow: 0 5px 20px rgba(0,0,0,0.5); pointer-events: none; }
+        #pro-toast-hud.hud-on { opacity: 1; transform: translateX(-50%) translateY(0); }
+        #pro-toast-hud.hud-err { background: var(--danger-red); color: #fff; }
+
+        /* Live Activity Notifications */
+        #global-trust-popup { position: fixed; top: 15px; left: 50%; transform: translateX(-50%) translateY(-100px); background: rgba(10, 10, 10, 0.95); border: 1px solid rgba(255, 107, 0, 0.4); padding: 6px 12px; border-radius: 20px; z-index: 99999; display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 20px rgba(255, 107, 0, 0.15); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); pointer-events: none; width: max-content; }
+        #global-trust-popup.popup-visible { transform: translateX(-50%) translateY(0); }
+        .trust-dot { width: 6px; height: 6px; background: var(--success-green); border-radius: 50%; animation: blink 1s infinite; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+        /* Profile Avatars */
+        .futuristic-avatar-container { position: relative; width: 90px; height: 90px; margin: 0 auto 15px; cursor: pointer; }
+        .f-avatar { width: 100%; height: 100%; border-radius: 50%; background: #111; border: 2px solid var(--primary-orange); display: flex; justify-content: center; align-items: center; font-size: 35px; color: var(--primary-orange); position: relative; z-index: 2; overflow: hidden; }
+        .f-ring { position: absolute; top: -5px; left: -5px; right: -5px; bottom: -5px; border-radius: 50%; border: 1px dashed var(--futuristic-cyan); animation: spinRing 10s linear infinite; z-index: 1; }
+        @keyframes spinRing { 100% { transform: rotate(360deg); } }
+        
+        .f-stat-box { background: rgba(255, 255, 255, 0.02); border: 1px solid var(--glass-border); padding: 12px; border-radius: 10px; text-align: center; flex: 1; }
+        .wallet-copy-box { background: rgba(255, 255, 255, 0.03); border: 1px dashed var(--text-muted); padding: 12px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; margin-top: 10px; cursor: pointer; transition: all 0.2s; }
+        .wallet-copy-box:hover { border-color: var(--primary-orange); background: rgba(255, 107, 0, 0.05); }
+
+        /* Modals and Popups */
+        .modal-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px); z-index: 2000; display: none; justify-content: center; align-items: flex-end; }
+        .modal-body { background: #0f0f0f; border-top: 2px solid var(--primary-orange); border-radius: 16px 16px 0 0; padding: 24px 20px; width: 100%; max-width: 460px; position: relative; animation: modalSlideUp 0.25s ease; }
+        @keyframes modalSlideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+        .modal-close { position: absolute; top: 20px; right: 20px; font-size: 22px; color: var(--text-muted); cursor: pointer; }
+
+        .avatar-picker-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 15px; }
+        .avatar-option { background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); padding: 12px; border-radius: 10px; text-align: center; font-size: 24px; color: var(--text-muted); cursor: pointer; transition: all 0.2s; }
+        .avatar-option.selected-avatar { border-color: var(--primary-orange); color: var(--primary-orange); background: rgba(255,107,0,0.1); }
+
+        /* Spin Game Wheel */
+        .wheel-wrapper { position: relative; width: 260px; height: 260px; margin: 30px auto; }
+        .wheel-pointer { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 15px solid transparent; border-right: 15px solid transparent; border-top: 25px solid var(--text-main); z-index: 10; filter: drop-shadow(0 0 5px rgba(255,255,255,0.5)); }
+        .wheel { width: 100%; height: 100%; border-radius: 50%; border: 4px solid var(--primary-orange); overflow: hidden; position: relative; transition: transform 4s cubic-bezier(0.175, 0.885, 0.32, 1.275); box-shadow: 0 0 25px var(--orange-glow); }
+        .wheel-bg { width: 100%; height: 100%; background: conic-gradient( #1a1a1a 0deg 72deg, #2a2a2a 72deg 144deg, #1a1a1a 144deg 216deg, #2a2a2a 216deg 288deg, #1a1a1a 288deg 360deg ); border-radius: 50%; }
+        .wheel-text { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+        
+        .prize-label { 
+            position: absolute; top: 20px; left: 50%; transform-origin: 50% 105px; 
+            font-weight: 800; font-size: 16px; color: white; 
+            text-shadow: 2px 2px 4px #000, -1px -1px 4px #000; width: 80px; margin-left: -40px; text-align: center; z-index: 5;
+        }
+        .p1 { transform: rotate(36deg); }
+        .p2 { transform: rotate(108deg); }
+        .p3 { transform: rotate(180deg); }
+        .p4 { transform: rotate(252deg); }
+        .p5 { transform: rotate(324deg); }
+
+        /* Security Animation Overlay Gate */
+        #admin-cyber-gate {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; z-index: 999999; display: none;
+            justify-content: center; align-items: center; flex-direction: column;
+            animation: gatePortalFlash 0.5s ease-out;
+        }
+        .gate-scanner-line {
+            position: absolute; width: 100%; height: 4px; background: var(--primary-orange);
+            top: 0; left: 0; box-shadow: 0 0 15px var(--primary-orange), 0 0 30px var(--primary-orange);
+            animation: scanVertical 2s linear infinite;
+        }
+        .cyber-grid-overlay {
+            position: absolute; width: 100%; height: 100%; top: 0; left: 0;
+            background-image: linear-gradient(rgba(255, 107, 0, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 107, 0, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px; pointer-events: none;
+        }
+        .gate-loader-circle {
+            width: 80px; height: 80px; border: 4px solid rgba(255, 107, 0, 0.1);
+            border-top: 4px solid var(--primary-orange); border-radius: 50%;
+            animation: gateSpin 1s linear infinite; margin-bottom: 20px;
+            box-shadow: 0 0 20px var(--orange-glow);
+        }
+        @keyframes gatePortalFlash { 0% { opacity: 0; background: var(--primary-orange); } 100% { opacity: 1; background: #000; } }
+        @keyframes scanVertical { 0% { top: 0%; } 50% { top: 100%; } 100% { top: 0%; } }
+        @keyframes gateSpin { 100% { transform: rotate(360deg); } }
+
+        /* Admin Dashboard User Table/List Styles */
+        .admin-user-card { background: rgba(255,255,255,0.02); border: 1px solid var(--glass-border); padding: 12px; border-radius: 8px; margin-bottom: 10px; font-size: 12px; }
+        .admin-user-meta { display: flex; justify-content: space-between; margin-bottom: 4px; border-bottom: 1px dashed rgba(255,255,255,0.05); padding-bottom: 4px; }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-universe"></div>
+    
+    <!-- Security Gate Overlay -->
+    <div id="admin-cyber-gate">
+        <div class="cyber-grid-overlay"></div>
+        <div class="gate-scanner-line"></div>
+        <div class="gate-loader-circle"></div>
+        <h2 style="color: var(--primary-orange); letter-spacing: 3px; font-size: 16px; text-shadow: 0 0 8px var(--primary-orange);">LOADING ADMIN PANEL</h2>
+        <p style="font-size: 11px; color: var(--text-muted); margin-top: 8px; font-family: monospace;">ACCESS GRANTED</p>
+    </div>
+
+    <!-- Alert HUD Elements -->
+    <div id="pro-toast-hud"><i class="fas fa-check-circle"></i> <span id="hudMsgText">Success</span></div>
+    
+    <!-- Realtime Live Notifications (Visible after login) -->
+    <div id="global-trust-popup">
+        <div class="trust-dot"></div>
+        <span id="trustPopupText" style="font-size: 11px; font-weight: 500; color: #fff;"></span>
+    </div>
+
+    <!-- Info Modal -->
+    <div class="modal-screen" id="noticeModal" onclick="if(event.target===this) toggleModal('noticeModal', false)">
+        <div class="modal-body">
+            <span class="modal-close" onclick="toggleModal('noticeModal', false)">&times;</span>
+            <h3 style="font-size:20px; margin-bottom:16px;"><i class="fas fa-shield-halved" style="color:var(--primary-orange)"></i> About Our Platform</h3>
+            <div style="max-height: 300px; overflow-y: auto;">
+                <div style="padding: 12px; background: rgba(255,255,255,0.03); border-radius: 8px; margin-bottom: 8px; font-size: 12px; border-left: 2px solid var(--primary-orange);"><b style="color:var(--primary-orange)">Safe & Secure:</b> Your funds are protected by our advanced secure system.</div>
+                <div style="padding: 12px; background: rgba(255,255,255,0.03); border-radius: 8px; margin-bottom: 8px; font-size: 12px; border-left: 2px solid var(--primary-orange);"><b style="color:var(--primary-orange)">Daily Earnings:</b> Earnings are added automatically to your balance every 24 hours.</div>
+                <div style="padding: 12px; background: rgba(255,255,255,0.03); border-radius: 8px; margin-bottom: 8px; font-size: 12px; border-left: 2px solid var(--primary-orange);"><b style="color:var(--primary-orange)">Fast Withdrawals:</b> Send withdrawal requests anytime without long delays.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Withdrawal Modal -->
+    <div class="modal-screen" id="withdrawModal" onclick="if(event.target===this) toggleModal('withdrawModal', false)">
+        <div class="modal-body">
+            <span class="modal-close" onclick="toggleModal('withdrawModal', false)">&times;</span>
+            <h3 style="font-size:20px; margin-bottom:4px;">Withdraw Money</h3>
+            <p id="withdrawModalSubtitle" style="color:var(--text-muted); font-size:12px; margin-bottom:18px;">Your Balance: $0.00</p>
+            <div style="background: rgba(255,255,255,0.02); padding: 8px 12px; border-radius: 8px; margin-bottom: 12px; font-size: 11px; color: var(--text-muted); border: 1px solid var(--glass-border);">
+                Limits: <span style="color:#fff; font-weight:600;">Min $10</span> | <span style="color:#fff; font-weight:600;">Max $1000</span>
+            </div>
+            <div class="input-group"><select id="wNetworkField" class="pro-input"><option value="USDT (TRC20)">USDT (TRC20)</option><option value="Bitcoin (BTC)">Bitcoin (BTC)</option></select><i class="fas fa-network-wired"></i></div>
+            <div class="input-group"><input type="number" id="wAmountField" class="pro-input" placeholder="Amount (USDT)"><i class="fas fa-money-bill-transfer"></i></div>
+            <div class="input-group"><input type="password" id="wPinField" class="pro-input" placeholder="Enter 4-Digit Security PIN"><i class="fas fa-shield-halved"></i></div>
+            <button class="btn-pro" onclick="processWithdrawalExecution()">WITHDRAW NOW <i class="fas fa-arrow-right"></i></button>
+        </div>
+    </div>
+
+    <!-- Deposit Modal -->
+    <div class="modal-screen" id="depositModal" onclick="if(event.target===this) toggleModal('depositModal', false)">
+        <div class="modal-body">
+            <span class="modal-close" onclick="toggleModal('depositModal', false)">&times;</span>
+            <h3 style="font-size:20px; margin-bottom:4px;">Deposit Money</h3>
+            <p style="color:var(--text-muted); font-size:12px; margin-bottom:16px;">Minimum deposit amount: <b>USDT 10</b></p>
+            <div style="background: rgba(255, 107, 0, 0.04); border: 1px dashed rgba(255, 107, 0, 0.3); padding: 14px; border-radius: 10px; text-align: center; margin-bottom: 18px;">
+                <p style="font-size:11px; color:var(--text-muted); margin-bottom:4px;">USDT TRC20 Address:</p>
+                <h4 style="font-size:13px; word-break:break-all; color:var(--primary-orange); font-family:monospace; user-select:all;">TFxG5r7M3k8PqXzL9wVbN1mK4sR9xP2</h4>
+            </div>
+            <div class="input-group"><input type="number" id="dAmountField" class="pro-input" placeholder="Enter Amount (Minimum $10)"><i class="fas fa-dollar-sign"></i></div>
+            <button class="btn-pro" onclick="processDepositNotification()">CONFIRM DEPOSIT <i class="fab fa-telegram"></i></button>
+        </div>
+    </div>
+
+    <!-- Wallet Address Modal -->
+    <div class="modal-screen" id="walletModal" onclick="if(event.target===this) toggleModal('walletModal', false)">
+        <div class="modal-body">
+            <span class="modal-close" onclick="toggleModal('walletModal', false)">&times;</span>
+            <h3 style="font-size:20px; margin-bottom:4px;">Update Crypto Address</h3>
+            <p style="color:var(--text-muted); font-size:12px; margin-bottom:18px;">Add your wallet address to receive your withdrawals.</p>
+            <div class="input-group"><input type="text" id="walletAddressField" class="pro-input" placeholder="Paste Address (USDT TRC20 / BTC)"><i class="fas fa-wallet"></i></div>
+            <button class="btn-pro" onclick="processWalletBinding()">SAVE ADDRESS <i class="fas fa-check"></i></button>
+        </div>
+    </div>
+
+    <!-- Security Settings Modal (Password & PIN change) -->
+    <div class="modal-screen" id="editProfileModal" onclick="if(event.target===this) toggleModal('editProfileModal', false)">
+        <div class="modal-body" style="border-top-color: var(--futuristic-cyan);">
+            <span class="modal-close" onclick="toggleModal('editProfileModal', false)">&times;</span>
+            <h3 style="font-size:20px; margin-bottom:4px;">Security Settings</h3>
+            <p style="color:var(--text-muted); font-size:12px; margin-bottom:16px;">Change your profile picture, password, or security PIN.</p>
+            
+            <div style="max-height: 380px; overflow-y: auto; padding-right: 4px;">
+                <p style="font-size:12px; font-weight:600; color:white; margin-bottom:6px;">Select Profile Picture:</p>
+                <div class="avatar-picker-grid">
+                    <div class="avatar-option" data-icon="fas fa-user-astronaut" onclick="selectAvatarOption(this)"><i class="fas fa-user-astronaut"></i></div>
+                    <div class="avatar-option" data-icon="fas fa-user-ninja" onclick="selectAvatarOption(this)"><i class="fas fa-user-ninja"></i></div>
+                    <div class="avatar-option" data-icon="fas fa-robot" onclick="selectAvatarOption(this)"><i class="fas fa-robot"></i></div>
+                    <div class="avatar-option" data-icon="fas fa-crown" onclick="selectAvatarOption(this)"><i class="fas fa-crown"></i></div>
+                </div>
+
+                <div style="margin-top: 20px; border-top: 1px solid var(--glass-border); padding-top: 14px;">
+                    <p style="font-size:12px; font-weight:600; color:white; margin-bottom:8px;">Change Password:</p>
+                    <div class="input-group"><input type="password" id="epOldPassword" class="pro-input" placeholder="Current Password"><i class="fas fa-unlock"></i></div>
+                    <div class="input-group"><input type="password" id="epNewPassword" class="pro-input" placeholder="New Password"><i class="fas fa-lock"></i></div>
+                </div>
+
+                <div style="margin-top: 14px; border-top: 1px solid var(--glass-border); padding-top: 14px;">
+                    <p style="font-size:12px; font-weight:600; color:white; margin-bottom:8px;">Change Withdrawal PIN:</p>
+                    <div class="input-group"><input type="password" id="epNewPin" class="pro-input" placeholder="Enter New 4-Digit PIN" maxlength="4"><i class="fas fa-key"></i></div>
+                </div>
+            </div>
+
+            <button class="btn-pro" style="margin-top: 10px; background: linear-gradient(135deg, var(--futuristic-cyan), #00bfff);" onclick="processProfileSettingsUpdate()">SAVE CHANGES <i class="fas fa-save"></i></button>
+        </div>
+    </div>
+
+
+    <!-- ================= PAGE: LOGIN ================= -->
+    <div id="loginPage" class="page-node active-page-node">
+        <div style="text-align: center; margin: 60px 0 30px;">
+            <div style="display: inline-flex; margin-bottom: 16px; background: rgba(255, 107, 0, 0.08); padding: 16px; border-radius: 16px; border: 1px solid rgba(255, 107, 0, 0.15);">
+                <i class="fas fa-layer-group" style="font-size: 40px; color: var(--primary-orange);"></i>
+            </div>
+            <h1 style="font-size: 32px; color:white; letter-spacing: -1px;">Bit Flow <span style="color:var(--primary-orange); font-weight:300;">PRO</span></h1>
+            <p style="color: var(--text-muted); font-size: 11px; margin-top: 6px; letter-spacing: 1px; text-transform: uppercase;">Secure Packages Ecosystem</p>
+        </div>
+        <div class="input-group"><input type="text" id="lUser" class="pro-input" placeholder="Username"><i class="fas fa-user"></i></div>
+        <div class="input-group"><input type="password" id="lPass" class="pro-input" placeholder="Password"><i class="fas fa-lock"></i></div>
+        <button class="btn-pro" style="margin-top: 8px;" onclick="authSignIn()">LOGIN</button>
+        <p style="text-align: center; margin-top: 24px; color: var(--text-muted); font-size: 13px;">
+            Don't have an account? <span style="color: var(--primary-orange); font-weight: 600; cursor: pointer;" onclick="navigatePage('regPage')">Register here</span>
+        </p>
+    </div>
+
+
+    <!-- ================= PAGE: REGISTER ================= -->
+    <div id="regPage" class="page-node">
+        <div style="text-align: center; margin: 40px 0 30px;">
+            <h2 style="font-size: 26px; color:white;">Create Account</h2>
+            <p style="color: var(--text-muted); font-size: 12px; margin-top: 6px;">Join us and start earning daily</p>
+        </div>
+        <div class="input-group"><input type="text" id="rUser" class="pro-input" placeholder="Username"><i class="fas fa-id-badge"></i></div>
+        <div class="input-group"><input type="password" id="rPass" class="pro-input" placeholder="Password"><i class="fas fa-lock"></i></div>
+        <div class="input-group"><input type="password" id="rPin" class="pro-input" placeholder="Create 4-Digit Withdrawal PIN" maxlength="4"><i class="fas fa-key"></i></div>
+        <button class="btn-pro" style="margin-top: 8px;" onclick="authSignUp()">REGISTER</button>
+        <button class="btn-pro btn-pro-secondary" style="margin-top: 12px;" onclick="navigatePage('loginPage')">BACK TO LOGIN</button>
+    </div>
+
+
+    <!-- ================= PAGE: DASHBOARD ================= -->
+    <div id="dashPage" class="page-node">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+            <div>
+                <p style="font-size: 11px; color: var(--text-muted); text-transform:uppercase; letter-spacing:1px;">Welcome back,</p>
+                <h4 id="dashUserText" style="font-size: 18px; color: white;">User</h4>
+            </div>
+            <div style="position:relative; cursor:pointer;" onclick="toggleModal('noticeModal', true)">
+                <i class="fas fa-shield-halved" style="color: var(--primary-orange); font-size:18px;"></i>
+                <div style="position:absolute; top:-2px; right:-2px; width:8px; height:8px; background:var(--futuristic-cyan); border-radius:50%;"></div>
+            </div>
+        </div>
+
+        <div class="wallet-master-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                <div class="balance-touch-zone" onclick="triggerSecretAdminGate()">
+                    <p style="font-size: 10px; color: var(--text-muted); font-weight: 600; letter-spacing:1px;">TOTAL BALANCE</p>
+                    <h2 style="font-size: 28px; color: white; margin-top: 4px;">
+                        <span style="color: var(--text-muted); font-size: 16px;">$</span><span id="uBalanceText">0.00</span>
+                    </h2>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 8px; width: 110px;">
+                    <button class="btn-pro" style="padding: 7px; font-size: 11px; border-radius: 6px;" onclick="toggleModal('depositModal', true)">DEPOSIT</button>
+                    <button class="btn-pro btn-pro-secondary" style="padding: 7px; font-size: 11px; border-radius: 6px; border-color:rgba(255,107,0,0.3);" onclick="openWithdrawalFlow()">WITHDRAW</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="activeTimersHUD"></div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; margin-top:16px;">
+            <h3 style="font-size:15px; letter-spacing:0.5px;">VIP Packages</h3>
+            <span style="font-size: 10px; color: var(--text-muted);"><i class="fas fa-lock" style="color:var(--success-green); "></i> Verified Pool</span>
+        </div>
+
+        <!-- Mini Package Card Container Grid -->
+        <div class="catalog-grid" id="packagesContainer"></div>
+    </div>
+
+
+    <!-- ================= PAGE: MY PACKAGES & HISTORY ================= -->
+    <div id="activePlanPage" class="page-node">
+        <div style="background: rgba(255, 107, 0, 0.04); border: 1px solid rgba(255, 107, 0, 0.2); padding: 16px; border-radius: 12px; margin-bottom: 20px; text-align: center;">
+            <p style="font-size:11px; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px;">Total Money Earned</p>
+            <h2 id="totalHarvestedText" style="color:var(--primary-orange); font-size:28px; margin-top:4px;">$0.00</h2>
+        </div>
+
+        <h3 style="font-size:14px; margin-bottom:12px; text-transform:uppercase; letter-spacing:0.5px;">My Active Packages</h3>
+        <div id="profitActiveNodesList" style="margin-bottom: 24px;"></div>
+
+        <h3 style="font-size:14px; margin-bottom:12px; text-transform:uppercase; letter-spacing:0.5px;">History Log</h3>
+        <div id="profitHistoryContainer" style="max-height: 240px; overflow-y: auto;"></div>
+    </div>
+
+
+    <!-- ================= PAGE: LUCKY SPIN WHEEL ================= -->
+    <div id="bonusPage" class="page-node">
+        <div style="text-align: center; margin-bottom: 10px;">
+            <h2 style="font-size: 22px; color: var(--primary-orange);">Lucky Spin Wheel</h2>
+            <p style="color: var(--text-muted); font-size: 11px; margin-top: 5px;">Get a random bonus. Only 1 spin allowed per account.</p>
+        </div>
+
+        <div class="wheel-wrapper">
+            <div class="wheel-pointer"></div>
+            <div class="wheel" id="spinWheelElement">
+                <div class="wheel-bg"></div>
+                <div class="wheel-text">
+                    <div class="prize-label p1">10 USDT</div>
+                    <div class="prize-label p2">0 USDT</div>
+                    <div class="prize-label p3">50 USDT</div>
+                    <div class="prize-label p4">100 USDT</div>
+                    <div class="prize-label p5">70 USDT</div>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn-pro" id="spinBtn" style="padding: 16px; font-size: 16px; margin-top: 20px;" onclick="startSpinWheel()">SPIN NOW <i class="fas fa-gift"></i></button>
+        <p id="spinTimerText" style="text-align:center; font-size:13px; color:var(--danger-red); margin-top:10px; display:none;">You have already used your spin!</p>
+    </div>
+
+
+    <!-- ================= PAGE: PROFILE SECTION ================= -->
+    <div id="profilePage" class="page-node">
+        <div style="text-align: center; margin-bottom: 20px; padding-top: 10px;">
+            <div class="futuristic-avatar-container" onclick="openProfileSettingsFlow()">
+                <div class="f-ring"></div>
+                <div class="f-avatar" id="currentProfileAvatarElement">
+                    <i class="fas fa-user-astronaut"></i>
+                </div>
+            </div>
+            <h3 id="profileNameText" style="font-size: 22px; color: white;">User Node</h3>
+            <span style="font-size: 10px; background: rgba(0,255,255,0.1); border:1px solid var(--futuristic-cyan); color: var(--futuristic-cyan); padding: 2px 10px; border-radius: 10px; font-weight: bold; text-transform: uppercase; letter-spacing:1px;">Verified Member</span>
+            <div style="margin-top: 8px;">
+                <span style="font-size: 11px; color: var(--primary-orange); cursor: pointer; background:rgba(255,107,0,0.1); padding:4px 10px; border-radius:6px;" onclick="openProfileSettingsFlow()"><i class="fas fa-user-shield"></i> Password & PIN Settings</span>
+            </div>
+        </div>
+
+        <!-- Integrated Stats Matrix Cards -->
+        <div style="display: flex; gap: 10px; margin-bottom: 12px;">
+            <div class="f-stat-box" style="border-left: 2px solid var(--success-green);">
+                <div style="font-size:10px; color:var(--text-muted); text-transform:uppercase;">Total Deposited</div>
+                <div id="profileTotalDepositHUDText" style="font-size:15px; font-weight:bold; color:white; margin-top:2px;">$0.00</div>
+            </div>
+            <div class="f-stat-box" style="border-left: 2px solid var(--primary-orange);">
+                <div style="font-size:10px; color:var(--text-muted); text-transform:uppercase;">Total Withdrawn</div>
+                <div id="profileTotalWithdrawHUDText" style="font-size:15px; font-weight:bold; color:white; margin-top:2px;">$0.00</div>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+            <div class="f-stat-box" style="cursor: pointer;" onclick="copyUserIDToken()">
+                <i class="fas fa-fingerprint" style="color:var(--futuristic-cyan); font-size:16px; margin-bottom:4px;"></i>
+                <div style="font-size:10px; color:var(--text-muted);">User ID</div>
+                <div id="profileUserUniqueIDText" style="font-size:12px; font-weight:bold; color:white;">#BF000000</div>
+            </div>
+            <div class="f-stat-box">
+                <i class="fas fa-key" style="color:var(--primary-orange); font-size:16px; margin-bottom:4px;"></i>
+                <div style="font-size:10px; color:var(--text-muted);">Withdraw PIN</div>
+                <div id="profilePinHUDText" style="font-size:12px; font-weight:bold; color:white;">****</div>
+            </div>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <p style="font-size:11px; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px;">Linked Wallet Address</p>
+            <div class="wallet-copy-box" onclick="copyWalletAddress()">
+                <div style="overflow: hidden;">
+                    <p id="profileWalletText" style="font-size:13px; color:white; font-family:monospace; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">No Address Linked</p>
+                </div>
+                <i class="fas fa-copy" style="color:var(--primary-orange);"></i>
+            </div>
+            <div style="text-align: right; margin-top: 5px;">
+                <span style="font-size: 10px; color: var(--futuristic-cyan); cursor: pointer;" onclick="openWalletBindingFlow()"><i class="fas fa-edit"></i> Edit Wallet Address</span>
+            </div>
+        </div>
+
+        <div class="wallet-copy-box" style="margin-bottom:20px; border-color: rgba(255,255,255,0.1);" onclick="window.open('https://t.me/YourAdminUsername', '_blank')">
+            <div style="display:flex; align-items:center; gap:10px;">
+                <i class="fas fa-headset" style="color:var(--futuristic-cyan); font-size: 16px;"></i>
+                <span style="font-size:12px; font-weight:500;">Contact Customer Support</span>
+            </div>
+            <i class="fas fa-arrow-right" style="color:var(--text-muted); font-size:11px;"></i>
+        </div>
+
+        <button class="btn-pro" style="background: rgba(239, 68, 68, 0.1); border: 1px solid var(--danger-red); color: var(--danger-red);" onclick="authSignOut()">LOGOUT <i class="fas fa-power-off"></i></button>
+    </div>
+
+
+    <!-- ================= PAGE: ADMIN PANEL ================= -->
+    <div id="adminPage" class="page-node">
+        <div style="background: rgba(255, 107, 0, 0.04); border-radius: 12px; padding: 16px; text-align: center; border: 1px solid var(--primary-orange); margin-bottom: 16px;">
+            <h3 style="color: var(--primary-orange); font-size:16px;"><i class="fas fa-unlock-keyhole"></i> ADMIN PANEL</h3>
+        </div>
+        
+        <!-- Controls Section -->
+        <div style="background: rgba(15,15,15,0.8); padding: 16px; border-radius: 12px; border: 1px solid var(--glass-border); margin-bottom: 16px;">
+            <p style="font-size: 12px; margin-bottom: 10px; font-weight: 600; color: var(--primary-orange);">MANAGE USER BALANCE</p>
+            <div class="input-group"><input type="text" id="admUser" class="pro-input" placeholder="User Target ID/Username"><i class="fas fa-user"></i></div>
+            <div class="input-group"><input type="number" id="admAmount" class="pro-input" placeholder="Amount ($)"><i class="fas fa-dollar-sign"></i></div>
+            <div style="display:flex; gap:10px;">
+                <button class="btn-pro" style="background: var(--success-green); color:#fff; padding: 10px; font-size: 11px;" onclick="adminModifyBalance(true)">ADD BALANCE</button>
+                <button class="btn-pro" style="background: var(--danger-red); color:#fff; padding: 10px; font-size: 11px;" onclick="adminModifyBalance(false)">MINUS BALANCE</button>
+            </div>
+        </div>
+
+        <!-- All Users Realtime List Database -->
+        <div style="background: rgba(15,15,15,0.8); padding: 16px; border-radius: 12px; border: 1px solid var(--glass-border); margin-bottom: 16px;">
+            <p style="font-size: 12px; margin-bottom: 12px; font-weight: 600; color: var(--futuristic-cyan); display: flex; justify-content: space-between;">
+                <span>SYSTEM REGISTERED USERS</span>
+                <span id="adminTotalUserCountText" style="background: rgba(0,255,255,0.1); padding: 1px 6px; border-radius: 4px;">0</span>
+            </p>
+            <div id="adminUserListContainer" style="max-height: 280px; overflow-y: auto; padding-right: 2px;">
+                <!-- User rows will insert here dynamically -->
+            </div>
+        </div>
+
+        <button class="btn-pro btn-pro-secondary" onclick="navigatePage('dashPage')">CLOSE ADMIN PANEL</button>
+    </div>
+
+
+    <!-- BOTTOM NAVIGATION MENU BAR -->
+    <nav class="nav-dock" id="persistentDock" style="display: none;">
+        <div class="nav-tab active-tab" onclick="navigatePage('dashPage', this)"><i class="fas fa-server"></i>Home</div>
+        <div class="nav-tab" onclick="navigatePage('dashPage', this); document.getElementById('packagesContainer').scrollIntoView({behavior:'smooth'})"><i class="fas fa-cubes"></i>Packages</div>
+        <div class="nav-tab" onclick="navigatePage('activePlanPage', this); populateActivePlanTab();"><i class="fas fa-bolt"></i>My Earnings</div>
+        <div class="nav-tab" onclick="navigatePage('bonusPage', this)"><i class="fas fa-gift"></i>Lucky Spin</div>
+        <div class="nav-tab" onclick="navigatePage('profilePage', this)"><i class="fas fa-user-shield"></i>Profile</div>
+    </nav>
+
+
+    <script>
+        const ADMIN_TELEGRAM_HANDLE = "YourAdminUsername"; 
+        const EARNING_CYCLE_MS = 24 * 60 * 60 * 1000; 
+        const EXPIRY_CYCLE_MS = 7 * 24 * 60 * 60 * 1000; 
+
+        // 10 TO 100 USDT MULTIPLES OF 10 VIP MATRIX PACKAGES GENERATION
+        const NETWORK_MATRIX_PACKAGES = [
+            { id: 1, name: "VIP 01", price: 10, payout: 1.50, icon: "fas fa-bolt" }, 
+            { id: 2, name: "VIP 02", price: 20, payout: 3.00, icon: "fas fa-cube" },
+            { id: 3, name: "VIP 03", price: 30, payout: 4.50, icon: "fas fa-layer-group" }, 
+            { id: 4, name: "VIP 04", price: 40, payout: 6.00, icon: "fas fa-rocket" },
+            { id: 5, name: "VIP 05", price: 50, payout: 7.50, icon: "fas fa-shield" },
+            { id: 6, name: "VIP 06", price: 60, payout: 9.00, icon: "fas fa-microchip" },
+            { id: 7, name: "VIP 07", price: 70, payout: 10.50, icon: "fas fa-network-wired" },
+            { id: 8, name: "VIP 08", price: 80, payout: 12.00, icon: "fas fa-database" },
+            { id: 9, name: "VIP 09", price: 90, payout: 13.50, icon: "fas fa-server" },
+            { id: 10, name: "VIP 10", price: 100, payout: 15.00, icon: "fas fa-crown" }
+        ];
+
+        const GLOBAL_STRANGER_IDENTITIES = ["User_09", "Crypto_Master77", "TokenWhale", "TRX_Runner", "SecuredUser_88", "Lucky_Trader"];
+        let activeSessionUser = null;
+        let balanceTouchCounter = 0;
+        let balanceTouchTimer;
+        let engineLoopThread;
+        let trustBroadcastInterval = null; 
+        let isSpinning = false;
+
+        function readLocalState() { return JSON.parse(localStorage.getItem('bitflow_state')) || { globalUsers: {} }; }
+        function saveLocalState(s) { localStorage.setItem('bitflow_state', JSON.stringify(s)); }
+
+        window.onload = function() {
+            renderPackagesLayout();
+            engineLoopThread = setInterval(systemCoreHeartbeatEngine, 3000);
+        };
+
+        // Render Smaller Mini Cards
+        function renderPackagesLayout() {
+            let container = document.getElementById('packagesContainer');
+            container.innerHTML = "";
+            NETWORK_MATRIX_PACKAGES.forEach(pkg => {
+                container.innerHTML += `
+                    <div class="package-pro-card">
+                        <div class="pkg-icon-wrapper"><i class="${pkg.icon}"></i></div>
+                        <h4 style="font-size:13px; margin-bottom:2px; color:white;">${pkg.name}</h4>
+                        <div class="yield-badge">Price: $${pkg.price}</div>
+                        <p style="font-size:10px; color:var(--text-muted); margin-bottom:8px;">Daily: <span style="color:var(--success-green); font-weight:bold;">+$${pkg.payout.toFixed(2)}</span></p>
+                        <button class="btn-pro" style="padding:6px; font-size:10px; text-transform:none; border-radius:5px;" onclick="purchaseCryptoPackage(${pkg.id})">Buy VIP</button>
+                    </div>
+                `;
+            });
+        }
+
+        function triggerNotificationHUD(msg, isErr = false) {
+            let t = document.getElementById('pro-toast-hud');
+            t.className = isErr ? 'hud-on hud-err' : 'hud-on';
+            document.getElementById('hudMsgText').innerText = msg;
+            t.querySelector('i').className = isErr ? 'fas fa-exclamation-circle' : 'fas fa-check-circle';
+            setTimeout(() => { t.className = ''; }, 3500);
+        }
+
+        function toggleModal(id, open) { document.getElementById(id).style.display = open ? 'flex' : 'none'; }
+
+        function navigatePage(id, tabEl = null) {
+            document.querySelectorAll('.page-node').forEach(p => p.classList.remove('active-page-node'));
+            document.getElementById(id).classList.add('active-page-node');
+            if(tabEl) {
+                document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active-tab'));
+                tabEl.classList.add('active-tab');
+            }
+            if (activeSessionUser) updateDashboardUI();
+            if (id === 'adminPage') loadAdminUsersDatabase();
+        }
+
+        function updateDashboardUI() {
+            let state = readLocalState();
+            let u = state.globalUsers[activeSessionUser];
+            if (!u) return;
+            document.getElementById('dashUserText').innerText = u.username;
+            document.getElementById('uBalanceText').innerText = u.balance.toFixed(2);
+            document.getElementById('withdrawModalSubtitle').innerText = "Your Balance: $" + u.balance.toFixed(2);
+            document.getElementById('profileNameText').innerText = u.username;
+            document.getElementById('profileUserUniqueIDText').innerText = "#BF" + u.uID;
+            document.getElementById('profilePinHUDText').innerText = u.pin;
+            document.getElementById('profileWalletText').innerText = u.walletAddress || "No Address Linked";
+            document.getElementById('currentProfileAvatarElement').innerHTML = `<i class="${u.avatarClass || 'fas fa-user-astronaut'}"></i>`;
+            document.getElementById('totalHarvestedText').innerText = "$" + (u.totalEarning || 0).toFixed(2);
+            
+            document.getElementById('profileTotalDepositHUDText').innerText = "$" + (u.totalDepositedAmount || 0).toFixed(2);
+            document.getElementById('profileTotalWithdrawHUDText').innerText = "$" + (u.totalWithdrawnAmount || 0).toFixed(2);
+            
+            let timerHUD = document.getElementById('activeTimersHUD');
+            timerHUD.innerHTML = "";
+            let now = Date.now();
+            (u.activeInvestments || []).forEach(inv => {
+                let p = NETWORK_MATRIX_PACKAGES.find(x => x.id === inv.pkgID);
+                if (p) {
+                    let timePassed = now - inv.lastPayoutTime;
+                    let timeLeft = Math.max(0, EARNING_CYCLE_MS - timePassed);
+                    let sec = Math.ceil(timeLeft / 1000);
+                    let hr = Math.floor(sec / 3600);
+                    let min = Math.floor((sec % 3600) / 60);
+                    sec = sec % 60;
+                    let displayTime = `${hr.toString().padStart(2,'0')}:${min.toString().padStart(2,'0')}:${sec.toString().padStart(2,'0')}`;
+                    timerHUD.innerHTML += `
+                        <div class="active-timer-panel">
+                            <div><b style="font-size:12px; color:white;">${p.name}</b><br><span style="font-size:10px; color:var(--text-muted);">Profit: +$${p.payout.toFixed(2)}</span></div>
+                            <div style="text-align:right;"><span style="font-size:12px; font-weight:700; color:var(--primary-orange); font-family:monospace;">${displayTime}</span><br><span style="font-size:9px; color:var(--text-muted);">Next Profit</span></div>
+                        </div>
+                    `;
+                }
+            });
+        }
+
+        // --- LOAD USERS IN ADMIN PANEL ---
+        function loadAdminUsersDatabase() {
+            let state = readLocalState();
+            let container = document.getElementById('adminUserListContainer');
+            container.innerHTML = "";
+            
+            let usersArray = Object.values(state.globalUsers || {});
+            document.getElementById('adminTotalUserCountText').innerText = usersArray.length;
+
+            if(usersArray.length === 0) {
+                container.innerHTML = `<p style="font-size:11px; color:var(--text-muted); text-align:center; padding:15px;">No users registered yet.</p>`;
+                return;
+            }
+
+            usersArray.forEach(u => {
+                container.innerHTML += `
+                    <div class="admin-user-card">
+                        <div class="admin-user-meta">
+                            <span><b>User:</b> ${u.username} (#BF${u.uID})</span>
+                            <span style="color:var(--success-green); font-weight:bold;">$${u.balance.toFixed(2)}</span>
+                        </div>
+                        <div style="color:var(--text-muted); font-size:10px; margin-top:2px; line-height:1.4;">
+                            <div><b>Pass:</b> ${u.password} | <b>PIN:</b> ${u.pin}</div>
+                            <div style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"><b>Wallet:</b> ${u.walletAddress || 'None'}</div>
+                            <div><b>Active VIPs:</b> ${(u.activeInvestments || []).length}</div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // --- AUTH SIGN IN / UP / OUT ---
+        function authSignIn() {
+            let user = document.getElementById('lUser').value.trim().toLowerCase();
+            let pass = document.getElementById('lPass').value.trim();
+            if(!user || !pass) return triggerNotificationHUD("Please fill all fields", true);
+            let state = readLocalState();
+            let u = state.globalUsers[user];
+            if(!u || u.password !== pass) return triggerNotificationHUD("Invalid username or password", true);
+            activeSessionUser = user;
+            document.getElementById('persistentDock').style.display = 'flex';
+            navigatePage('dashPage');
+            triggerNotificationHUD("Login successful!");
+            startGlobalTrustEngine(); 
+        }
+
+        function authSignUp() {
+            let user = document.getElementById('rUser').value.trim().toLowerCase();
+            let pass = document.getElementById('rPass').value.trim();
+            let pin = document.getElementById('rPin').value.trim();
+            if(!user || !pass || !pin) return triggerNotificationHUD("Please fill all fields", true);
+            if(pin.length !== 4 || isNaN(pin)) return triggerNotificationHUD("PIN must be exactly 4 digits", true);
+            let state = readLocalState();
+            if(state.globalUsers[user]) return triggerNotificationHUD("Username already taken", true);
+            state.globalUsers[user] = {
+                username: user, password: pass, pin: pin, balance: 0.0,
+                uID: Math.floor(100000 + Math.random() * 900000), walletAddress: "",
+                avatarClass: "fas fa-user-astronaut", totalEarning: 0.0,
+                totalDepositedAmount: 0.0, totalWithdrawnAmount: 0.0,
+                activeInvestments: [], historyLog: [], bonusClaimed: false
+            };
+            saveLocalState(state);
+            activeSessionUser = user;
+            document.getElementById('persistentDock').style.display = 'flex';
+            navigatePage('dashPage');
+            triggerNotificationHUD("Registration successful!");
+            startGlobalTrustEngine(); 
+        }
+
+        function authSignOut() {
+            activeSessionUser = null;
+            clearInterval(trustBroadcastInterval); 
+            document.getElementById('global-trust-popup').classList.remove('popup-visible');
+            document.getElementById('persistentDock').style.display = 'none';
+            document.getElementById('lUser').value = "";
+            document.getElementById('lPass').value = "";
+            navigatePage('loginPage');
+            triggerNotificationHUD("Logged out safely.");
+        }
+
+        // --- DEPOSIT & WITHDRAW FUNCTIONALITY ---
+        function processDepositNotification() {
+            let amt = parseFloat(document.getElementById('dAmountField').value);
+            if(isNaN(amt) || amt < 10) return triggerNotificationHUD("Minimum deposit amount is $10", true);
+            
+            let state = readLocalState();
+            let u = state.globalUsers[activeSessionUser];
+            u.totalDepositedAmount = (u.totalDepositedAmount || 0) + amt; 
+            saveLocalState(state);
+            
+            toggleModal('depositModal', false);
+            let tMsg = encodeURIComponent(`Hello Admin, I have deposited ${amt} USDT. Please check and approve. Username: ${activeSessionUser}`);
+            window.open(`https://t.me/${ADMIN_TELEGRAM_HANDLE}?text=${tMsg}`, '_blank');
+        }
+
+        function openWithdrawalFlow() {
+            let state = readLocalState();
+            let u = state.globalUsers[activeSessionUser];
+            if(u.balance < 10) return triggerNotificationHUD("Minimum withdrawal amount is $10.", true);
+            toggleModal('withdrawModal', true);
+        }
+
+        function processWithdrawalExecution() {
+            let amt = parseFloat(document.getElementById('wAmountField').value);
+            let pin = document.getElementById('wPinField').value.trim();
+            let net = document.getElementById('wNetworkField').value;
+            let state = readLocalState();
+            let u = state.globalUsers[activeSessionUser];
+
+            if(!u.walletAddress) return triggerNotificationHUD("Please add your wallet address in settings first", true);
+            if(isNaN(amt) || amt < 10 || amt > 1000) return triggerNotificationHUD("Amount must be between $10 and $1000", true);
+            if(pin !== u.pin) return triggerNotificationHUD("Invalid security PIN", true);
+            if(u.balance < amt) return triggerNotificationHUD("Insufficient balance", true);
+
+            u.balance -= amt;
+            u.totalWithdrawnAmount = (u.totalWithdrawnAmount || 0) + amt; 
+            u.historyLog.push({ type: "Withdrawal Request", amount: amt, time: new Date().toLocaleString(), status: "Pending" });
+            saveLocalState(state);
+            toggleModal('withdrawModal', false);
+            updateDashboardUI();
+            triggerNotificationHUD("Withdrawal request submitted!");
+            
+            let tMsg = encodeURIComponent(`⚠️ NEW WITHDRAWAL REQUEST ⚠️\nUsername: ${u.username}\nAmount: ${amt} USDT\nNetwork: ${net}\nWallet Address: ${u.walletAddress}`);
+            window.open(`https://t.me/${ADMIN_TELEGRAM_HANDLE}?text=${tMsg}`, '_blank');
+        }
+
+        function purchaseCryptoPackage(id) {
+            let p = NETWORK_MATRIX_PACKAGES.find(x => x.id === id);
+            let state = readLocalState();
+            let u = state.globalUsers[activeSessionUser];
+            if(u.balance < p.price) return triggerNotificationHUD("Insufficient balance. Please deposit money first.", true);
+            u.balance -= p.price;
+            u.activeInvestments.push({ pkgID: p.id, purchaseTime: Date.now(), lastPayoutTime: Date.now() });
+            saveLocalState(state);
+            updateDashboardUI();
+            triggerNotificationHUD(`Successfully bought ${p.name}!`);
+        }
+
+        function systemCoreHeartbeatEngine() {
+            if(!activeSessionUser) return;
+            let state = readLocalState();
+            let u = state.globalUsers[activeSessionUser];
+            if(!u) return;
+            let now = Date.now();
+            let modified = false;
+            let activeStill = [];
+
+            (u.activeInvestments || []).forEach(inv => {
+                let p = NETWORK_MATRIX_PACKAGES.find(x => x.id === inv.pkgID);
+                if(p) {
+                    if (now - inv.purchaseTime >= EXPIRY_CYCLE_MS) {
+                        modified = true;
+                        u.historyLog.push({ type: "Package Finished", amount: p.price, time: new Date().toLocaleString(), status: "Expired" });
+                        return; 
+                    }
+                    let intervals = Math.floor((now - inv.lastPayoutTime) / EARNING_CYCLE_MS);
+                    if(intervals > 0) {
+                        let totalGain = intervals * p.payout;
+                        u.balance += totalGain;
+                        u.totalEarning = (u.totalEarning || 0) + totalGain;
+                        inv.lastPayoutTime += intervals * EARNING_CYCLE_MS;
+                        u.historyLog.push({ type: `Profit [${p.name}]`, amount: totalGain, time: new Date().toLocaleString(), status: "Paid" });
+                        modified = true;
+                    }
+                    activeStill.push(inv);
+                }
+            });
+
+            u.activeInvestments = activeStill;
+            if(modified) { saveLocalState(state); triggerNotificationHUD("Earnings updated."); }
+            updateDashboardUI();
+        }
+
+        // --- SPIN WHEEL ---
+        function startSpinWheel() {
+            if (isSpinning) return;
+            let state = readLocalState();
+            let u = state.globalUsers[activeSessionUser];
+            if (u.bonusClaimed) {
+                document.getElementById('spinTimerText').style.display = "block";
+                return triggerNotificationHUD("You have already used your free spin.", true);
+            }
+            
+            isSpinning = true;
+            let degreeLayouts = [36, 108, 180, 252, 324];
+            let targetIdx = Math.floor(Math.random() * degreeLayouts.length);
+            let targetDeg = degreeLayouts[targetIdx];
+            let finalSpinDeg = (360 * 5) + (360 - targetDeg);
+            let prizes = [10, 0, 50, 100, 70];
+            let wonAmt = prizes[targetIdx];
+
+            let wheel = document.getElementById('spinWheelElement');
+            wheel.style.transform = `rotate(${finalSpinDeg}deg)`;
+
+            setTimeout(() => {
+                state = readLocalState();
+                u = state.globalUsers[activeSessionUser];
+                u.balance += wonAmt;
+                u.bonusClaimed = true;
+                u.historyLog.push({ type: "Spin Wheel Win", amount: wonAmt, time: new Date().toLocaleString(), status: "Paid" });
+                saveLocalState(state);
+                isSpinning = false;
+                updateDashboardUI();
+                triggerNotificationHUD(`You won +${wonAmt} USDT!`);
+                document.getElementById('spinTimerText').style.display = "block";
+            }, 4000);
+        }
+
+        // --- LIVE NOTIFICATION POPUPS ---
+        function startGlobalTrustEngine() {
+            if(trustBroadcastInterval) clearInterval(trustBroadcastInterval);
+            
+            trustBroadcastInterval = setInterval(() => {
+                let names = GLOBAL_STRANGER_IDENTITIES;
+                let randomName = names[Math.floor(Math.random() * names.length)] + "**";
+                let actions = ["bought VIP 01", "deposited $10.00", "withdrew $45.50", "received $15.00 profit", "bought VIP 03"];
+                let randomAction = actions[Math.floor(Math.random() * actions.length)];
+                
+                document.getElementById('trustPopupText').innerText = `Notice: User [${randomName}] ${randomAction}`;
+                let popup = document.getElementById('global-trust-popup');
+                popup.classList.add('popup-visible');
+                setTimeout(() => { popup.classList.remove('popup-visible'); }, 3000);
+            }, 10000);
+        }
+
+        // --- PROFILE MANAGEMENT ---
+        function openProfileSettingsFlow() {
+            let state = readLocalState();
+            let u = state.globalUsers[activeSessionUser];
+            document.querySelectorAll('.avatar-option').forEach(opt => {
+                if(opt.getAttribute('data-icon') === u.avatarClass) opt.classList.add('selected-avatar');
+                else opt.classList.remove('selected-avatar');
+            });
+            document.getElementById('epNewPin').value = u.pin;
+            document.getElementById('epOldPassword').value = "";
+            document.getElementById('epNewPassword').value = "";
+            toggleModal('editProfileModal', true);
+        }
+
+        function selectAvatarOption(el) {
+            document.querySelectorAll('.avatar-option').forEach(opt => opt.classList.remove('selected-avatar'));
+            el.classList.add('selected-avatar');
+        }
+
+        function processProfileSettingsUpdate() {
+            let selectedOpt = document.querySelector('.avatar-option.selected-avatar');
+            let newPin = document.getElementById('epNewPin').value.trim();
+            let oldPass = document.getElementById('epOldPassword').value.trim();
+            let newPass = document.getElementById('epNewPassword').value.trim();
+            
+            if(!newPin || newPin.length !== 4 || isNaN(newPin)) return triggerNotificationHUD("PIN must be 4 digits", true);
+            
+            let state = readLocalState();
+            let u = state.globalUsers[activeSessionUser];
+            
+            if(oldPass || newPass) {
+                if(oldPass !== u.password) return triggerNotificationHUD("Current password is wrong", true);
+                if(!newPass || newPass.length < 4) return triggerNotificationHUD("New password must be at least 4 characters", true);
+                u.password = newPass;
+            }
+
+            if(selectedOpt) u.avatarClass = selectedOpt.getAttribute('data-icon');
+            u.pin = newPin;
+            
+            saveLocalState(state);
+            updateDashboardUI();
+            toggleModal('editProfileModal', false);
+            triggerNotificationHUD("Profile updated successfully!");
+        }
+
+        function openWalletBindingFlow() { toggleModal('walletModal', true); let state = readLocalState(); document.getElementById('walletAddressField').value = state.globalUsers[activeSessionUser].walletAddress || ""; }
+        function processWalletBinding() {
+            let addr = document.getElementById('walletAddressField').value.trim();
+            if(!addr) return triggerNotificationHUD("Please enter a valid address", true);
+            let state = readLocalState();
+            state.globalUsers[activeSessionUser].walletAddress = addr;
+            saveLocalState(state);
+            updateDashboardUI();
+            toggleModal('walletModal', false);
+            triggerNotificationHUD("Wallet address saved.");
+        }
+
+        function copyWalletAddress() {
+            let state = readLocalState();
+            let addr = state.globalUsers[activeSessionUser].walletAddress;
+            if(!addr) return triggerNotificationHUD("No address linked yet", true);
+            navigator.clipboard.writeText(addr);
+            triggerNotificationHUD("Address copied to clipboard.");
+        }
+
+        function copyUserIDToken() {
+            let state = readLocalState();
+            let uid = "#BF" + state.globalUsers[activeSessionUser].uID;
+            navigator.clipboard.writeText(uid);
+            triggerNotificationHUD("User ID copied to clipboard.");
+        }
+
+        function populateActivePlanTab() {
+            let state = readLocalState();
+            let u = state.globalUsers[activeSessionUser];
+            let activeList = document.getElementById('profitActiveNodesList');
+            let historyList = document.getElementById('profitHistoryContainer');
+            activeList.innerHTML = "";
+            historyList.innerHTML = "";
+            
+            if(!u.activeInvestments || u.activeInvestments.length === 0) activeList.innerHTML = `<p style="font-size:12px; color:var(--text-muted); text-align:center; padding:20px;">No active packages found.</p>`;
+            else {
+                u.activeInvestments.forEach(inv => {
+                    let p = NETWORK_MATRIX_PACKAGES.find(x => x.id === inv.pkgID);
+                    activeList.innerHTML += `<div style="background:rgba(255,255,255,0.02); border:1px solid var(--glass-border); padding:12px; border-radius:8px; display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><div><b style="font-size:13px; color:white;">${p.name}</b><br><span style="font-size:11px; color:var(--text-muted);">Price: $${p.price}</span></div><span style="font-size:12px; color:var(--success-green); font-weight:bold;">+15%/day</span></div>`;
+                });
+            }
+
+            let sortedLogs = (u.historyLog || []).slice().reverse();
+            if(sortedLogs.length === 0) historyList.innerHTML = `<p style="font-size:12px; color:var(--text-muted); text-align:center; padding:20px;">No history logs found.</p>`;
+            else {
+                sortedLogs.forEach(log => {
+                    let color = log.status === "Pending" ? "var(--primary-orange)" : (log.status === "Paid" ? "var(--success-green)" : "white");
+                    historyList.innerHTML += `<div style="background:rgba(255,255,255,0.01); border-bottom:1px solid rgba(255,255,255,0.05); padding:10px 4px; display:flex; justify-content:space-between; align-items:center;"><div style="max-width:70%;"><p style="font-size:12px; font-weight:600; color:white; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${log.type}</p><span style="font-size:10px; color:var(--text-muted);">${log.time}</span></div><div style="text-align:right;"><p style="font-size:12px; font-weight:bold; color:${log.type.includes('Withdrawal')? 'var(--danger-red)' : color};">${log.type.includes('Withdrawal')?'-':'+'}$${log.amount.toFixed(2)}</p><span style="font-size:9px; color:var(--text-muted); background:rgba(255,255,255,0.05); padding:1px 4px; border-radius:3px;">${log.status}</span></div></div>`;
+                });
+            }
+        }
+
+        // --- PASSWORD GATED ADMIN GATE (nimah0717) ---
+        function triggerSecretAdminGate() {
+            clearTimeout(balanceTouchTimer);
+            balanceTouchCounter++;
+            if(balanceTouchCounter >= 5) {
+                balanceTouchCounter = 0;
+                
+                // Password prompt gate
+                let adminAuthInput = prompt("Enter Security Code to Access Admin Panel:");
+                if(adminAuthInput === "nimah0717") {
+                    document.getElementById('admin-cyber-gate').style.display = 'flex';
+                    setTimeout(() => {
+                        document.getElementById('admin-cyber-gate').style.display = 'none';
+                        navigatePage('adminPage');
+                    }, 2000);
+                } else if(adminAuthInput !== null) {
+                    triggerNotificationHUD("Access Denied: Wrong Security Code", true);
+                }
+            } else {
+                balanceTouchTimer = setTimeout(() => { balanceTouchCounter = 0; }, 2000);
+            }
+        }
+
+        function adminModifyBalance(isAdd) {
+            let targetUser = document.getElementById('admUser').value.trim().toLowerCase();
+            let amt = parseFloat(document.getElementById('admAmount').value);
+            if(!targetUser || isNaN(amt)) return triggerNotificationHUD("Please enter valid inputs", true);
+            let state = readLocalState();
+            
+            // Allow both search by username or unique ID
+            let foundUserKey = null;
+            Object.keys(state.globalUsers).forEach(k => {
+                if(k === targetUser || "#bf" + state.globalUsers[k].uID === targetUser || "bf" + state.globalUsers[k].uID === targetUser) {
+                    foundUserKey = k;
+                }
+            });
+
+            if(!foundUserKey) return triggerNotificationHUD("User not found", true);
+            
+            if(isAdd) {
+                state.globalUsers[foundUserKey].balance += amt;
+            } else {
+                state.globalUsers[foundUserKey].balance = Math.max(0, state.globalUsers[foundUserKey].balance - amt);
+            }
+            saveLocalState(state);
+            updateDashboardUI();
+            loadAdminUsersDatabase(); // Live update admin DB interface
+            triggerNotificationHUD("User balance modified by admin.");
+        }
+    </script>
+</body>
+</html>
